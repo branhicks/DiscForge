@@ -1,0 +1,28 @@
+# .NET build outputs
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+Release*/
+# Local projects and generated media
+Backups/
+Exports/
+VirtualDiscs/
+HybridProjects/
+HybridEngine/
+*.log
+*.iso
+*.bin
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.cue
+*.toc
+*.lzf
+# Local configuration and credentials
+.env
+.env.*
+*.local.json
+*.local.toml
