@@ -6,7 +6,7 @@ DiscForge brings album preparation, disc capacity analysis, artwork preview and 
 
 [Download for Windows](https://github.com/branhicks/DiscForge/releases/latest) · [Report an issue](https://github.com/branhicks/DiscForge/issues)
 
-## Current development: v0.2.3
+## Current release: v0.2.4
 
 DiscForge is an early developer preview, not a finished burning application. **Physical audio and hybrid recording remain disabled. Experimental LightScribe labeling uses the installed manufacturer runtime.** You can prepare audio and create virtual hybrid packages without consuming a blank disc.
 
@@ -55,6 +55,10 @@ DiscForge first checks its own Engines/FFmpeg and Engines/DiscImage folders. Ext
 5. Use **Preview Artwork**, **Create Virtual Disc** and **Verify Virtual Disc** as appropriate.
 
 Audio exports are saved under Documents/DiscForge/Exports. Hybrid output is placed beside the selected project. Audio and hybrid projects are currently loaded separately.
+
+## LightScribe Studio v0.2.4
+
+New artwork controls: gamma, inversion, rotation, mirroring, media-color preview and three presets. The 32-bit Windows PowerShell bridge provides read-only drive and progress queries. Native engraving is not enabled; use Compatibility Print Options to record through the installed manufacturer runtime. Color simulation is illustrative. Native quality, copy count and ejection controls are reserved for a future release.
 
 ## Limitations and safety
 
