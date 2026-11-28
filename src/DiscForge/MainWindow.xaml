@@ -1,4 +1,4 @@
-<Window x:Class="DiscForge.MainWindow"
+﻿<Window x:Class="DiscForge.MainWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  Title="DiscForge - Optical Media Studio" Width="1250" Height="820"
@@ -23,8 +23,8 @@
   </Grid.RowDefinitions>
   <StackPanel>
    <TextBlock Text="DISCFORGE" FontSize="34" FontWeight="Bold" Foreground="#E6B65C"/>
-   <TextBlock Text="OPTICAL MEDIA STUDIO / VERSION 0.2" Foreground="#9299AA" FontSize="12"/>
-   <Menu Background="#20242C" Foreground="#E6B65C" HorizontalAlignment="Right" Margin="0,-28,0,0"><MenuItem Header="UPDATES"><MenuItem Header="Check for updates" Click="CheckUpdates_Click"/><MenuItem x:Name="UpdateAutoCheck" Header="Automatic checks (30 min)" IsCheckable="True" Click="ToggleAutoUpdates_Click"/><MenuItem Header="Release notes" Click="ReleaseNotes_Click"/></MenuItem></Menu>
+   <TextBlock x:Name="VersionLabel" Text="OPTICAL MEDIA STUDIO" Foreground="#9299AA" FontSize="12"/>
+   <Menu Background="#20242C" Foreground="#E6B65C" HorizontalAlignment="Right" Margin="0,-28,0,0"><MenuItem Header="UPDATES"><MenuItem Header="Check for updates" Click="CheckUpdates_Click"/><MenuItem x:Name="UpdateAutoCheck" Header="Automatic checks (30 min)" IsCheckable="True" Click="ToggleAutoUpdates_Click"/><MenuItem Header="Configure Docker staging" Click="ConfigureDocker_Click"/><MenuItem Header="Release notes" Click="ReleaseNotes_Click"/></MenuItem></Menu>
   </StackPanel>
   <Grid Grid.Row="1">
    <Grid.ColumnDefinitions>
@@ -92,8 +92,10 @@
   </Grid>
   <Grid Grid.Row="2" Margin="0,15,0,0">
    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="200"/></Grid.ColumnDefinitions>
-   <StackPanel VerticalAlignment="Center"><TextBlock x:Name="StatusText" Foreground="#9299AA" TextWrapping="Wrap"/><TextBlock x:Name="UpdateStatus" Foreground="#99CCFF" Text="Updates: ready"><TextBlock.ContextMenu><ContextMenu><MenuItem Header="Check for updates" Click="CheckUpdates_Click"/><MenuItem Header="Release notes" Click="ReleaseNotes_Click"/></ContextMenu></TextBlock.ContextMenu></TextBlock></StackPanel>
+   <StackPanel VerticalAlignment="Center"><TextBlock x:Name="StatusText" Foreground="#9299AA" TextWrapping="Wrap"/><TextBlock x:Name="UpdateStatus" Foreground="#99CCFF" Text="Updates: ready"><TextBlock.ContextMenu><ContextMenu><MenuItem Header="Check for updates" Click="CheckUpdates_Click"/><MenuItem Header="Configure Docker staging" Click="ConfigureDocker_Click"/><MenuItem Header="Release notes" Click="ReleaseNotes_Click"/></ContextMenu></TextBlock.ContextMenu></TextBlock></StackPanel>
    <Button Grid.Column="1" x:Name="PrepareButton" Content="PREPARE AUDIO CD" Click="Prepare_Click" IsEnabled="False"/>
   </Grid>
  </Grid>
 </Window>
+
+
