@@ -1,4 +1,4 @@
-﻿DiscForge Third-Party Notices
+DiscForge Third-Party Notices
 
 DiscForge is built with .NET and WPF. Microsoft and other contributors retain their respective copyright and license rights. Runtime notices provided with the distribution apply. See https://github.com/dotnet/runtime and https://github.com/dotnet/wpf.
 
@@ -6,7 +6,7 @@ FFmpeg and FFprobe are optional external tools in this release. Their license de
 
 DiscImage is an optional external engine. See https://github.com/shiftz300/discimage for its source and license.
 
-LightScribe is legacy third-party software. DiscForge does not bundle its proprietary runtime in this release. Native recording is not enabled. Nero is not required for the native preview studio.
+LightScribe is legacy third-party software. DiscForge does not bundle its proprietary runtime in this release. Experimental label recording uses the installed LightScribe print options component. Nero is not required. The LightScribe runtime is not bundled.
 
 Third-party software remains subject to its own license. This notice does not replace license texts, source availability obligations, or other redistribution requirements. No external engine binaries are added to this release.
 

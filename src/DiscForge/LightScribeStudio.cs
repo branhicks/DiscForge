@@ -45,9 +45,9 @@ public sealed class LightScribeStudio : Window
         right.Children.Add(new TextBlock { Text = "DARKNESS", Margin = new Thickness(0,16,0,6) });
         right.Children.Add(darkness);
         right.Children.Add(ActionButton("EXPORT GRAYSCALE PNG", Export));
-        right.Children.Add(new Button { Content = "RECORD LABEL (NOT VALIDATED)", IsEnabled = false, Margin = new Thickness(0,18,0,8), Padding = new Thickness(10) });
+        right.Children.Add(ActionButton("LIGHTSCRIBE PRINT OPTIONS", PrintOptions));
         right.Children.Add(status);
-        status.Text = "No laser commands enabled. Import your artwork to begin.";
+        status.Text = "Import artwork, then open LightScribe print options. Recording requires your confirmation in the manufacturer dialog.";
         contrast.ValueChanged += (_,_) => Render();
         darkness.ValueChanged += (_,_) => Render();
         Content = grid;
@@ -82,6 +82,26 @@ public sealed class LightScribeStudio : Window
             pixels[i]=(byte)Math.Clamp((pixels[i]-127.5)*contrast.Value+127.5-darkness.Value*255,0,255);
         rendered = BitmapSource.Create(w,h,96,96,PixelFormats.Gray8,null,pixels,w);
         artwork.ImageSource = rendered;
+    }
+    private void PrintOptions(object sender, RoutedEventArgs e)
+    {
+        if (rendered == null) { status.Text = "Import artwork first."; return; }
+        if (rendered.PixelWidth != rendered.PixelHeight) { status.Text = "A square full-disc image is required for this initial recording workflow."; return; }
+        if (MessageBox.Show(this, "Open LightScribe print options? Check the selected drive, label-side orientation and preview before pressing Print. Engraving is permanent. Existing labels cannot be erased.", "LightScribe", MessageBoxButton.OKCancel, MessageBoxImage.Warning) != MessageBoxResult.OK) return;
+        string? temporary = null;
+        try {
+            if (LightScribeRuntime.FindPrintDialog() == null) throw new InvalidOperationException("Install LightScribe System Software first.");
+            temporary = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ls_" + Guid.NewGuid().ToString("N") + ".bmp");
+            var bitmap = new FormatConvertedBitmap(rendered, PixelFormats.Bgr24, null, 0);
+            var encoder = new BmpBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(bitmap));
+            using (var stream = new FileStream(temporary, FileMode.CreateNew)) encoder.Save(stream);
+            LightScribeRuntime.OpenPrintOptions(temporary);
+            status.Text = "Print options opened. Verify the manufacturer preview. Recording is controlled by that dialog.";
+        } catch (Exception ex) {
+            if (temporary != null) { try { File.Delete(temporary); } catch { } }
+            status.Text = "LightScribe: " + ex.Message;
+        }
     }
     private void Export(object sender, RoutedEventArgs e)
     {

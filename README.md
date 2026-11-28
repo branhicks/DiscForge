@@ -6,9 +6,9 @@ DiscForge brings album preparation, disc capacity analysis, artwork preview and 
 
 [Download for Windows](https://github.com/branhicks/DiscForge/releases/latest) · [Report an issue](https://github.com/branhicks/DiscForge/issues)
 
-## Current release: v0.2.0
+## Current development: v0.2.3
 
-DiscForge is an early developer preview, not a finished burning application. **Physical recording is disabled.** You can prepare audio and create virtual hybrid packages without consuming a blank disc.
+DiscForge is an early developer preview, not a finished burning application. **Physical audio and hybrid recording remain disabled. Experimental LightScribe labeling uses the installed manufacturer runtime.** You can prepare audio and create virtual hybrid packages without consuming a blank disc.
 
 ## What you can do today
 
@@ -16,6 +16,7 @@ DiscForge is an early developer preview, not a finished burning application. **P
 - **Export audio:** Convert tracks into 44.1 kHz, 16-bit stereo PCM WAV files and create a CUE sheet for downstream authoring.
 - **Explore disc artwork:** Open existing DiscImage TOML projects and preview their artwork.
 - **Experiment with hybrid media:** Create virtual audio/data-session packages and verify encoded artwork using the external DiscImage engine.
+- **LightScribe labeling (experimental):** Import a square disc image, adjust grayscale contrast and darkness, and open the original LightScribe print options. Requires a compatible drive, label-side media and installed LightScribe System Software; Nero is not required. Physical results are not yet validated.
 - **Check for updates:** Check GitHub for newer stable releases, manually or at an optional 30-minute interval.
 - **Enjoy a distinctive interface:** A dark, amber-and-purple LCARS-inspired workspace with a custom DiscForge application icon.
 
@@ -43,7 +44,7 @@ DiscForge currently requires separately installed tools for media processing:
 | FFprobe (included with FFmpeg builds) | Audio duration analysis | `DISCFORGE_FFPROBE` or PATH |
 | [DiscImage](https://github.com/shiftz300/discimage) v0.5.2 | Experimental hybrid artwork processing | `DISCFORGE_DISCIMAGE` or executable beside DiscForge |
 
-Set each environment variable to the full path of its executable if necessary. Restart DiscForge after changing environment variables.
+DiscForge first checks its own Engines/FFmpeg and Engines/DiscImage folders. External binaries are not yet bundled. Set each environment variable to the full path of its executable if necessary. Restart DiscForge after changing environment variables.
 
 ## Getting started
 
@@ -57,7 +58,7 @@ Audio exports are saved under Documents/DiscForge/Exports. Hybrid output is plac
 
 ## Limitations and safety
 
-- No physical audio or hybrid burning, media calibration or LightScribe recording yet.
+- No physical audio or hybrid burning or media calibration yet. LightScribe labeling is experimental; verify the manufacturer preview and drive before pressing Print. Engraving is permanent.
 - Hybrid output consists of separate session files, not a single validated burn-ready image.
 - Optical appearance, recording geometry and consumer-player compatibility remain experimental.
 - Nominal audio capacity does not guarantee that a hybrid layout will fit.
