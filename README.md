@@ -1,36 +1,98 @@
-# DiscForge
+# DiscForge — Optical Media Studio
 
-LCARS-inspired Windows optical media authoring studio.
+**A Windows application for preparing audio CDs and experimenting with custom artwork encoded into optical media.**
 
-**v0.2 developer preview — virtual recording only.** Physical recording, calibration and LightScribe are not implemented. Hybrid packages are separate audio and data-session files, not a single burn-ready image. Artwork geometry is estimated; optical appearance and physical compatibility are unverified.
+DiscForge brings album preparation, disc capacity analysis, artwork preview and experimental hybrid disc authoring into one LCARS-inspired desktop workspace. It is designed for music collectors, optical-media enthusiasts and anyone interested in exploring creative uses of recordable CDs.
 
-## Features
+[Download for Windows](https://github.com/branhicks/DiscForge/releases/latest) · [Report an issue](https://github.com/branhicks/DiscForge/issues)
 
-- Import album folders and inspect track duration and nominal CD capacity.
-- Prepare 44.1 kHz, 16-bit stereo WAV files and CUE sheets.
-- Open existing DiscImage TOML projects, preview artwork, build virtual hybrid packages and verify encoded artwork.
+## Current release: v0.2.0
 
-## Build
+DiscForge is an early developer preview, not a finished burning application. **Physical recording is disabled.** You can prepare audio and create virtual hybrid packages without consuming a blank disc.
 
-Windows and .NET 10 SDK are required. From the repository root:
+## What you can do today
+
+- **Prepare audio CDs:** Import folders containing FLAC, WAV, MP3 or M4A audio, inspect track durations and estimate remaining capacity on an 80-minute CD.
+- **Export audio:** Convert tracks into 44.1 kHz, 16-bit stereo PCM WAV files and create a CUE sheet for downstream authoring.
+- **Explore disc artwork:** Open existing DiscImage TOML projects and preview their artwork.
+- **Experiment with hybrid media:** Create virtual audio/data-session packages and verify encoded artwork using the external DiscImage engine.
+- **Check for updates:** Check GitHub for newer stable releases, manually or at an optional 30-minute interval.
+- **Enjoy a distinctive interface:** A dark, amber-and-purple LCARS-inspired workspace with a custom DiscForge application icon.
+
+Hybrid authoring explores patterns encoded into the recording area of optical media. It is distinct from conventional printed labels and LightScribe labeling. Current artwork geometry is estimated, and physical appearance and playback compatibility are not yet validated.
+
+## Download and install
+
+Visit [GitHub Releases](https://github.com/branhicks/DiscForge/releases/latest) and choose:
+
+| Package | Purpose |
+| --- | --- |
+| Windows Setup EXE | Per-user installation, Start menu shortcut, optional desktop shortcut and uninstall support |
+| Portable ZIP | Extract and run without installing |
+| SHA256SUMS.txt | Verify the downloaded package's integrity |
+
+Both Windows x64 packages include the .NET runtime. The installer is currently unsigned; Windows may display a publisher warning. Checksums verify file integrity, not publisher identity.
+
+## External tools
+
+DiscForge currently requires separately installed tools for media processing:
+
+| Tool | Purpose | Configuration |
+| --- | --- | --- |
+| [FFmpeg](https://ffmpeg.org/) | Audio conversion | `DISCFORGE_FFMPEG` or PATH |
+| FFprobe (included with FFmpeg builds) | Audio duration analysis | `DISCFORGE_FFPROBE` or PATH |
+| [DiscImage](https://github.com/shiftz300/discimage) v0.5.2 | Experimental hybrid artwork processing | `DISCFORGE_DISCIMAGE` or executable beside DiscForge |
+
+Set each environment variable to the full path of its executable if necessary. Restart DiscForge after changing environment variables.
+
+## Getting started
+
+1. Launch DiscForge and choose **Import Album** to select your music folder.
+2. Review track durations and capacity.
+3. Choose **Prepare Audio CD** to export the WAV files and CUE sheet. Original audio files remain unchanged.
+4. For hybrid experiments, choose **Open Hybrid Project** and select an existing DiscImage TOML project.
+5. Use **Preview Artwork**, **Create Virtual Disc** and **Verify Virtual Disc** as appropriate.
+
+Audio exports are saved under Documents/DiscForge/Exports. Hybrid output is placed beside the selected project. Audio and hybrid projects are currently loaded separately.
+
+## Limitations and safety
+
+- No physical audio or hybrid burning, media calibration or LightScribe recording yet.
+- Hybrid output consists of separate session files, not a single validated burn-ready image.
+- Optical appearance, recording geometry and consumer-player compatibility remain experimental.
+- Nominal audio capacity does not guarantee that a hybrid layout will fit.
+- Do not use virtual packages to burn physical media without independent validation.
+
+## Development roadmap
+
+- Native project files restoring audio, artwork and settings together.
+- Album metadata, track editing and configurable export locations.
+- Integrated artwork editor, disc templates and capacity visualization.
+- BIN/CUE authoring, physical recording and verification after calibration and testing.
+- Optional Docker updater for background release downloads (local prototype tested; public distribution pending).
+- Authenticated updates, quiet installation, restart and rollback.
+
+These are planned capabilities, not promises of availability in the current release. Docker is not required to use DiscForge.
+
+## Build from source
+
+Requires Windows and the .NET 10 SDK.
 
 ```powershell
 dotnet build src/DiscForge/DiscForge.csproj -c Release
 dotnet run --project src/DiscForge/DiscForge.csproj
 ```
 
-Install FFmpeg and FFprobe separately and add them to PATH, or set `DISCFORGE_FFMPEG` and `DISCFORGE_FFPROBE` to their executable paths. For hybrid operations install DiscImage v0.5.2 separately and set `DISCFORGE_DISCIMAGE` to its executable path. Import your own album or select an existing hybrid project. Audio exports are saved under Documents/DiscForge/Exports. Hybrid outputs are placed beside the selected project.
+GitHub Actions builds self-contained Windows x64 packages and an Inno Setup installer for stable version tags. Installer configuration is in `installer/DiscForge.iss`.
 
-The public source is adapted from the local prototype to remove machine-specific paths. This adaptation has not yet been build-tested on Windows. The artwork editor, icon integration and installer are planned.
+## Credits and licensing
 
-## External projects
+DiscForge uses external tools and builds on research into optical-media artwork:
 
 - [FFmpeg](https://ffmpeg.org/) — audio processing; licensing depends on the build.
-- [DiscImage](https://github.com/shiftz300/discimage) — external hybrid artwork encoding and verification tool. See upstream licensing terms.
-- [CDImage](https://github.com/arduinocelentano/cdimage) — earlier research/prototyping reference.
+- [DiscImage](https://github.com/shiftz300/discimage) — external hybrid artwork encoding and verification.
+- [CDImage](https://github.com/arduinocelentano/cdimage) — earlier research and prototyping reference.
 
-No third-party executables, personal media or calibration test packages are included. External projects retain their own licenses. DiscForge's own license is pending selection; public availability does not imply an open-source license grant.
+Third-party executables and personal music or artwork projects are not bundled. External projects retain their own licenses. DiscForge's own license is pending selection; public source availability does not imply an open-source license grant.
 
-## Roadmap
-
-Interactive artwork editing, synchronized album/project views, application icon, build validation, and eventual physical-media testing.
+DiscForge is an independent project and is not affiliated with the owners of Star Trek or LCARS-related trademarks.
