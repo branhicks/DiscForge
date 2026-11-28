@@ -1,5 +1,10 @@
 # DiscForge — Optical Media Studio
 
+![Beta](https://img.shields.io/badge/status-BETA-orange) ![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue)
+
+> **BETA / ACTIVE DEVELOPMENT:** DiscForge is experimental software. Physical recording can permanently alter media. Use expendable discs for testing, verify results, and report problems through GitHub Issues. Features in development builds are not necessarily available in published releases.
+
+
 **A Windows application for preparing audio CDs and experimenting with custom artwork encoded into optical media.**
 
 DiscForge brings album preparation, disc capacity analysis, artwork preview and experimental hybrid disc authoring into one LCARS-inspired desktop workspace. It is designed for music collectors, optical-media enthusiasts and anyone interested in exploring creative uses of recordable CDs.
@@ -21,6 +26,47 @@ DiscForge is an early developer preview, not a finished burning application. **P
 - **Enjoy a distinctive interface:** A dark, amber-and-purple LCARS-inspired workspace with a custom DiscForge application icon.
 
 Hybrid authoring explores patterns encoded into the recording area of optical media. It is distinct from conventional printed labels and LightScribe labeling. Current artwork geometry is estimated, and physical appearance and playback compatibility are not yet validated.
+
+## Hardware Compatibility & Testing
+
+### Primary development drive
+
+| Specification | Details |
+| --- | --- |
+| Manufacturer / model | LG / Hitachi-LG UH12LS28 (HL-DT-ST BDDVDRW UH12LS28) |
+| Firmware observed | 1.02 |
+| Interface | Internal SATA |
+| Blu-ray read | Up to 12x |
+| DVD read / write | Up to 16x |
+| CD read / write | Up to 48x |
+| CD-RW write | Up to 24x |
+| DVD dual-layer write | Up to 8x |
+| Blu-ray write | Not supported by this drive |
+| LightScribe | Supported |
+| Test OS | Windows 11 x64 |
+| Driver | Microsoft cdrom.sys, 10.0.26100.10021, signed |
+| Optical class filters | None observed |
+| LightScribe runtime | Original x86 system software and labeling service installed |
+
+Hardware capabilities are manufacturer specifications, not DiscForge burn-test results. See [LG support](https://www.lg.com/us/support/product/lg-UH12LS28.AVAU10B), [owner's manual](https://www.manualslib.com/manual/3123867/Lg-Uh12ls28.html?page=4), and [published speed specifications](https://www.newegg.com/lg-model-uh12ls28-oem-internal/p/N82E16827136232).
+
+### Development build validation (2026-11-28)
+
+| Operation | Result |
+| --- | --- |
+| Native LightScribe test-dot engraving | Four successful physical tests |
+| Draft and Best engraving quality | Physically tested |
+| Automatic ejection | Verified |
+| Animated recording monitor | Working in development build |
+| Native status and cancellation API | Error 101; investigation ongoing |
+| Full-label engraving | Not yet validated |
+| Standalone x64 helper | Compiled; read-only detection and idle status tested |
+| CD/DVD data and audio burning | Not yet physically validated |
+| Blu-ray burning | Requires another drive |
+
+These results apply to the unpublished v0.2.5 development code unless otherwise stated. The published v0.2.4 feature set remains unchanged. Compatibility with other drives is unknown.
+
+Hardware reports are welcome: include model, firmware, Windows version, media type, operation and result. Do not include device serial numbers or private paths.
 
 ## Download and install
 
