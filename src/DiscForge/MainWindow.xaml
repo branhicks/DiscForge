@@ -1,0 +1,98 @@
+<Window x:Class="DiscForge.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="DiscForge - Optical Media Studio" Width="1250" Height="820"
+ MinWidth="900" MinHeight="650" WindowStartupLocation="CenterScreen"
+ Background="#14171D" Foreground="#EEEEEE" FontFamily="Segoe UI">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#E6B65C"/>
+   <Setter Property="Foreground" Value="#14171D"/>
+   <Setter Property="Padding" Value="14,10"/>
+   <Setter Property="Margin" Value="0,4,0,4"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="BorderThickness" Value="0"/>
+  </Style>
+ </Window.Resources>
+ <Grid Margin="20">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="85"/>
+   <RowDefinition Height="*"/>
+   <RowDefinition Height="65"/>
+  </Grid.RowDefinitions>
+  <StackPanel>
+   <TextBlock Text="DISCFORGE" FontSize="34" FontWeight="Bold" Foreground="#E6B65C"/>
+   <TextBlock Text="OPTICAL MEDIA STUDIO / VERSION 0.2" Foreground="#9299AA" FontSize="12"/>
+  </StackPanel>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions>
+    <ColumnDefinition Width="225"/>
+    <ColumnDefinition Width="*"/>
+    <ColumnDefinition Width="315"/>
+   </Grid.ColumnDefinitions>
+   <Border Background="#20242C" CornerRadius="12" Padding="15" Margin="0,0,12,0">
+    <StackPanel>
+     <TextBlock Text="WORKSPACE" Foreground="#E6B65C" FontWeight="Bold" Margin="0,0,0,15"/>
+     <Button Content="AUDIO CD" Click="Audio_Click"/>
+     <Button Content="IMPORT ALBUM" Click="Import_Click"/>
+     <Button Content="OPEN HYBRID PROJECT" Background="#CC99CC" Click="OpenHybrid_Click"/>
+     <Button Content="PREVIEW ARTWORK" Background="#9999FF" Click="PreviewHybrid_Click"/>
+     <Button Content="CREATE VIRTUAL DISC" Background="#FF9966" Click="BuildHybrid_Click"/>
+     <Button Content="VERIFY VIRTUAL DISC" Background="#99CCFF" Click="VerifyHybrid_Click"/>
+     <Button Content="LIGHTSCRIBE" IsEnabled="False"/>
+     <Button Content="CALIBRATION" IsEnabled="False"/>
+     <Separator Margin="0,15"/>
+     <TextBlock Text="RECORDER" Foreground="#E6B65C"/>
+     <TextBlock x:Name="DriveText" TextWrapping="Wrap" Margin="0,8" Foreground="#BBBBBB"/>
+    </StackPanel>
+   </Border>
+   <Border Grid.Column="1" Background="#20242C" CornerRadius="12" Padding="18" Margin="0,0,12,0">
+    <Grid>
+     <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+     </Grid.RowDefinitions>
+     <StackPanel Margin="0,0,0,15">
+      <TextBlock x:Name="AlbumTitle" Text="Import an album" FontSize="25" FontWeight="Bold" TextWrapping="Wrap"/>
+      <TextBlock x:Name="AlbumArtist" Foreground="#E6B65C" FontSize="16"/>
+     </StackPanel>
+     <ListView x:Name="TrackList" Grid.Row="1" Background="#181B21" Foreground="#EEEEEE" BorderThickness="0">
+      <ListView.View><GridView>
+       <GridViewColumn Header="TRACK" Width="250" DisplayMemberBinding="{Binding Name}"/>
+       <GridViewColumn Header="TIME" Width="80" DisplayMemberBinding="{Binding Duration}"/>
+      </GridView></ListView.View>
+     </ListView>
+     <StackPanel Grid.Row="2" Margin="0,15,0,0">
+      <TextBlock x:Name="CapacityText" FontSize="14"/>
+      <ProgressBar x:Name="CapacityBar" Height="12" Maximum="4800" Foreground="#E6B65C" Background="#383D47" Margin="0,8"/>
+      <TextBlock x:Name="FreeText" Foreground="#E6B65C"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+   <Border Grid.Column="2" Background="#20242C" CornerRadius="12" Padding="18">
+    <StackPanel>
+     <TextBlock Text="DISC PREVIEW" FontWeight="Bold" Foreground="#E6B65C" Margin="0,0,0,15"/>
+     <Grid Width="270" Height="270">
+      <Ellipse Fill="#ACADB2" Stroke="#E6B65C" StrokeThickness="2"/>
+      <Ellipse Width="260" Height="260"><Ellipse.Fill><ImageBrush x:Name="DiscArt" Stretch="UniformToFill"/></Ellipse.Fill></Ellipse>
+      <Ellipse Width="62" Height="62" Fill="#BFC0C5"/>
+      <Ellipse Width="32" Height="32" Fill="#20242C"/>
+      <Image x:Name="HybridPreview" Width="270" Height="270" Stretch="Uniform" Visibility="Collapsed"/>
+     </Grid>
+     <TextBlock Text="Album / hybrid recording preview" Foreground="#9299AA" HorizontalAlignment="Center" Margin="0,10,0,20"/>
+     <TextBlock Text="RECORDING FORMAT" Foreground="#E6B65C" FontWeight="Bold"/>
+     <TextBlock Text="Audio CD / 44.1 kHz / 16-bit" Margin="0,8"/>
+     <TextBlock Text="HYBRID ARTWORK" Foreground="#E6B65C" FontWeight="Bold" Margin="0,15,0,0"/>
+     <TextBlock Text="Virtual recording enabled. Physical recording locked." Foreground="#9299AA" TextWrapping="Wrap"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+  <Grid Grid.Row="2" Margin="0,15,0,0">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="200"/></Grid.ColumnDefinitions>
+   <TextBlock x:Name="StatusText" VerticalAlignment="Center" Foreground="#9299AA" TextWrapping="Wrap"/>
+   <Button Grid.Column="1" x:Name="PrepareButton" Content="PREPARE AUDIO CD" Click="Prepare_Click" IsEnabled="False"/>
+  </Grid>
+ </Grid>
+</Window>
