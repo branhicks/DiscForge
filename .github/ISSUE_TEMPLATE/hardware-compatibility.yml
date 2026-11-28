@@ -1,0 +1,89 @@
+﻿name: Hardware compatibility report
+description: Share your optical drive specifications and DiscForge test results.
+title: "[Hardware] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping build the DiscForge compatibility database!
+        Reports are public. Remove serial numbers, usernames, private paths, and other personal information from attachments.
+        Use expendable media for experimental recording.
+  - type: input
+    id: model
+    attributes:
+      label: Drive manufacturer and model
+      placeholder: LG UH12LS28
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version
+      placeholder: "1.02 or unknown"
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection type
+      options:
+        - Internal SATA
+        - USB external
+        - IDE / PATA
+        - Other / unknown
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and architecture
+      placeholder: Windows 11 x64
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: DiscForge version
+    validations:
+      required: true
+  - type: dropdown
+    id: lightscribe
+    attributes:
+      label: LightScribe support
+      options:
+        - Yes
+        - No
+        - Unknown
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: LightScribe runtime version (if installed)
+  - type: textarea
+    id: media
+    attributes:
+      label: Media tested
+      description: Include disc type, brand and recording quality or speed if known.
+  - type: textarea
+    id: results
+    attributes:
+      label: Operations and results
+      description: Report each operation separately as passed, failed, or not tested. Include any error codes. Only report operations actually available in your build.
+      placeholder: |
+        Drive detection: passed
+        LightScribe test dot: passed
+        Cancellation: failed (error 101)
+        Audio CD recording: not tested
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostic logs, screenshots and additional notes
+      description: Drag and drop sanitized attachments here. Do not include serial numbers or private information.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Public report
+      options:
+        - label: I have removed personal information and understand this report is publicly visible.
+          required: true

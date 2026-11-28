@@ -29,6 +29,10 @@ Hybrid authoring explores patterns encoded into the recording area of optical me
 
 ## Hardware Compatibility & Testing
 
+[**Submit your drive compatibility report**](https://github.com/branhicks/DiscForge/issues/new?template=hardware-compatibility.yml) | [Browse submitted hardware reports](https://github.com/branhicks/DiscForge/issues?q=is%3Aissue+%22%5BHardware%5D%22+in%3Atitle)
+
+Help expand our community hardware compatibility database by sharing your drive model, firmware, media and actual test results.
+
 ### Primary development drive
 
 | Specification | Details |
