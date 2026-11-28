@@ -93,6 +93,15 @@ DiscForge uses external tools and builds on research into optical-media artwork:
 - [DiscImage](https://github.com/shiftz300/discimage) — external hybrid artwork encoding and verification.
 - [CDImage](https://github.com/arduinocelentano/cdimage) — earlier research and prototyping reference.
 
-Third-party executables and personal music or artwork projects are not bundled. External projects retain their own licenses. DiscForge's own license is pending selection; public source availability does not imply an open-source license grant.
+Third-party executables and personal music or artwork projects are not bundled. External projects retain their own licenses. Original DiscForge material is licensed for use under the [User Agreement](legal/USER-AGREEMENT.txt); public source availability does not imply an open-source license grant.
 
 DiscForge is an independent project and is not affiliated with the owners of Star Trek or LCARS-related trademarks.
+
+## Support development
+
+If you enjoy DiscForge and would like to support its independent development, [make a voluntary donation via PayPal](https://paypal.me/branhicks6449). Donations are entirely optional.
+
+
+## Legal
+
+[User Agreement](legal/USER-AGREEMENT.txt) | [Privacy Notice](legal/PRIVACY.txt) | [Third-Party Notices](legal/THIRD-PARTY.txt)

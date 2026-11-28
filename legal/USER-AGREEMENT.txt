@@ -1,0 +1,22 @@
+﻿DiscForge User Agreement
+Version 1.0 - November 27, 2026
+
+Copyright 2026 Brandon Hicks. All rights reserved in original DiscForge material, subject to applicable law and separate third-party licenses.
+
+1. Permission. You may install and use DiscForge without charge for lawful personal or commercial purposes. You may make reasonable backup copies. You may share the official download link. No permission to redistribute modified or repackaged proprietary DiscForge code or binaries is granted by this agreement. Rights granted by applicable law, GitHub platform terms, or separate third-party licenses remain unaffected.
+
+2. Acceptable use. You are responsible for obtaining permission to reproduce music, artwork, software and other content, and for compliance with applicable law. Do not use DiscForge to infringe rights or interfere with systems without authorization.
+
+3. Experimental software. Optical media authoring, hybrid artwork, and future physical recording features may fail or cause unusable media or loss of data. Keep backups, verify the selected device and media, and follow hardware manufacturer instructions. Preview output does not guarantee physical results. Do not rely on DiscForge for irreplaceable or safety-critical data.
+
+4. Updates and support. Updates and support are not guaranteed. Features may change. Network-based update checks and optional Docker staging are described in the privacy notice. Review new agreements when presented.
+
+5. Donations. Contributions through PayPal are voluntary, do not buy a license, support entitlement, or promised feature, and are subject to PayPal terms and applicable law. No representation of charitable or tax-deductible status is made.
+
+6. Warranty and liability. To the extent permitted by applicable law, DiscForge is provided AS IS and AS AVAILABLE, without warranties of merchantability, fitness for a particular purpose, noninfringement or uninterrupted operation. To the extent permitted by law, the developer is not liable for indirect, incidental, special or consequential damages arising from use or inability to use the software. Nothing excludes liability for fraud, intentional misconduct or other liability that cannot legally be excluded, or restricts mandatory consumer rights.
+
+7. Ending use. You may stop using and uninstall DiscForge at any time. Permission under this agreement ends upon material breach, subject to mandatory law. Separate third-party licenses remain effective according to their own terms.
+
+8. Contact. For project questions or issues, visit https://github.com/branhicks/DiscForge/issues. Do not post private information in public issues.
+
+Installing or using DiscForge indicates acceptance of this agreement. If you do not agree, do not install or use it.

@@ -2,6 +2,7 @@
   #define AppVersion "0.2.0"
 #endif
 [Setup]
+LicenseFile=..\legal\USER-AGREEMENT.txt
 AppId=DiscForge.OpticalMediaStudio
 AppName=DiscForge
 AppVersion={#AppVersion}

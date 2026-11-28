@@ -10,7 +10,7 @@ namespace DiscForge;
 
 public partial class MainWindow
 {
-    private static string HybridEngine => Environment.GetEnvironmentVariable("DISCFORGE_DISCIMAGE") ?? Path.Combine(AppContext.BaseDirectory, "discimage.exe");
+    private static string HybridEngine => EngineLocator.Resolve("DiscImage", "discimage.exe", "DISCFORGE_DISCIMAGE");
 
     private string hybridProject = "";
 

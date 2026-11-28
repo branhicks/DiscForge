@@ -15,9 +15,9 @@ public partial class MainWindow : Window
 {
     private string albumPath = "";
 
-    private static string FFmpeg => Environment.GetEnvironmentVariable("DISCFORGE_FFMPEG") ?? "ffmpeg.exe";
+    private static string FFmpeg => EngineLocator.Resolve("FFmpeg", "ffmpeg.exe", "DISCFORGE_FFMPEG");
 
-    private static string FFprobe => Environment.GetEnvironmentVariable("DISCFORGE_FFPROBE") ?? "ffprobe.exe";
+    private static string FFprobe => EngineLocator.Resolve("FFmpeg", "ffprobe.exe", "DISCFORGE_FFPROBE");
 
     private List<string> tracks = new();
     private double totalSeconds;
@@ -247,4 +247,3 @@ public partial class MainWindow : Window
         }
     }
 }
-

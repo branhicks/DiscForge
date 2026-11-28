@@ -1,0 +1,12 @@
+﻿DiscForge Privacy Notice
+November 27, 2026
+
+DiscForge processes selected audio, artwork, media metadata, local paths and optical drive information on your computer. Exported files and settings remain in local folders selected by you or the application; your operating system or sync provider may independently synchronize them.
+
+DiscForge does not intentionally transmit selected media or implement an advertising or analytics service. Manual update checks and enabled automatic update checks connect to GitHub to retrieve release metadata and verification checksums. Optional Docker staging downloads release files from GitHub and stores them locally. GitHub may receive ordinary connection information, including your IP address and request metadata, under its own privacy statement.
+
+Donation and release links open external services in your browser. PayPal handles payment information under its own privacy notice; DiscForge does not collect payment credentials. External engines have their own behavior and license terms. Public GitHub issues are visible to others; avoid posting sensitive details.
+
+Update preferences and staging location are stored locally under your Windows user profile. You can disable automatic checks in the Updates menu, stop the optional Docker updater, and remove local settings and exports manually. Uninstalling may leave user-created files intact.
+
+This notice describes the current application, not future planned features. Changes will be documented with releases. Questions: https://github.com/branhicks/DiscForge/issues.
